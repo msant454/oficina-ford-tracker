@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Oficina Ford - Tatuí</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <img src="{{ url_for('static', filename='Ford_logo_flat.svg') }}" alt="Logo da Ford">
+        <h1>Rastreamento de Veículos - Oficina Tatuí</h1>
+    </header>
+
+    <nav class="actions-bar">
+        <button class="action-button" onclick="document.getElementById('modal-nova-os').showModal();">Criar Nova OS</button>
+        <button class="action-button" onclick="document.getElementById('modal-atualizar-status').showModal();">Atualizar Status</button>
+        <button class="action-button" onclick="
+            const placa = prompt('Digite a placa que deseja buscar:', '');
+            if (placa) {
+                window.location.href = '/buscar/' + placa.toUpperCase();
+            }
+        ">Buscar por Placa</button>
+        
+        <!-- ================================================================== -->
+        <!-- ESTE É O LINK QUE DEVE APARECER -->
+        <!-- ================================================================== -->
+        <a href="{{ url_for('pagina_historico') }}" class="action-button secondary">Ver Histórico</a>
+    </nav>
+
+    <!-- Modais -->
+    <dialog id="modal-nova-os">
+      <form action="{{ url_for('criar_os') }}" method="POST" class="modal-form">
+        <h3>Criar Nova Ordem de Serviço</h3>
+        <label for="placa">Placa do Veículo:</label>
+        <input type="text" id="placa" name="placa" required placeholder="Ex: ABC-1234">
+        <label for="setor">Setor Inicial:</label>
+        <select id="setor" name="setor" required>
+          <option value="" disabled selected>Selecione um setor...</option>
+          <option value="Mecânica">Mecânica</option>
+          <option value="Funilaria">Funilaria</option>
+          <option value="Elétrica">Elétrica</option>
+        </select>
+        <div class="modal-actions">
+          <button type="button" class="action-button secondary" onclick="document.getElementById('modal-nova-os').close()">Cancelar</button>
+          <button type="submit" class="action-button">Salvar OS</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="modal-atualizar-status">
+      <form action="{{ url_for('atualizar_status') }}" method="POST" class="modal-form">
+        <h3>Atualizar Status da OS</h3>
+        <label for="os_id">Número da OS:</label>
+        <input type="number" id="os_id" name="os_id" required placeholder="Ex: 102">
+        <label for="novo_status">Novo Status:</label>
+        <select id="novo_status" name="novo_status" required>
+          <option value="" disabled selected>Selecione o novo status...</option>
+          <option value="Em Andamento">Em Andamento</option>
+          <option value="Aguardando Peça">Aguardando Peça</option>
+          <option value="Finalizado">Finalizado</option>
+        </select>
+        <div class="modal-actions">
+          <button type="button" class="action-button secondary" onclick="document.getElementById('modal-atualizar-status').close()">Cancelar</button>
+          <button type="submit" class="action-button">Atualizar Status</button>
+        </div>
+      </form>
+    </dialog>
+   
+    <main class="dashboard-container">
+        <!-- Card de Resumo por Setor -->
+        <div class="dashboard-card">
+            <h2>Resumo por Setor</h2>
+            <ul class="summary-list" id="resumo-setor">
+                {% for setor, quantidade in resumo_setor.items() %}
+                    <li>{{ setor }}: {{ quantidade }} veículo(s)</li>
+                {% else %}
+                    <li>Nenhum veículo ativo.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Card de Resumo por Status -->
+        <div class="dashboard-card">
+            <h2>Resumo por Status</h2>
+            <ul class="summary-list" id="resumo-status">
+                {% for status, quantidade in resumo_status.items() %}
+                    <li>{{ status }}: {{ quantidade }} veículo(s)</li>
+                {% else %}
+                    <li>Nenhum veículo ativo.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Card de Alertas -->
+        <div class="dashboard-card wide-card">
+            <h2>Veículos Ativos na Oficina</h2>
+            <table class="dashboard-table" id="tabela-alertas">
+                <thead>
+                    <tr>
+                        <th>OS #</th>
+                        <th>Placa</th>
+                        <th>Setor Atual</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for os in lista_de_oss %}
+                    <tr>
+                        <td>{{ os.id }}</td>
+                        <td>{{ os.placa }}</td>
+                        <td>{{ os.setor }}</td>
+                        <td>{{ os.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+    
+    <script src="{{ url_for('static', filename='scripts.js') }}"></script>
+
+</body>
+</html>

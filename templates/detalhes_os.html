@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes da OS - Oficina Ford</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <img src="{{ url_for('static', filename='Ford_logo_flat.svg') }}" alt="Logo da Ford">
+        <h1>Rastreamento de Veículos - Oficina Tatuí</h1>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Verifica se a OS foi encontrada -->
+        {% if os %}
+            <div class="dashboard-card wide-card">
+                <h2>Detalhes da Ordem de Serviço #{{ os.id }}</h2>
+                <ul class="summary-list">
+                    <li><strong>Placa:</strong> {{ os.placa }}</li>
+                    <li><strong>Status Atual:</strong> {{ os.status }}</li>
+                    <li><strong>Setor Atual:</strong> {{ os.setor }}</li>
+                    <li><strong>Data de Criação:</strong> {{ os.timestamp }}</li>
+                </ul>
+            </div>
+        {% else %}
+            <div class="dashboard-card wide-card">
+                <h2>Veículo não encontrado</h2>
+                <p>Nenhuma Ordem de Serviço foi encontrada para a placa informada.</p>
+            </div>
+        {% endif %}
+
+        <div style="width: 100%; text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('pagina_inicial') }}" class="action-button">Voltar ao Dashboard</a>
+        </div>
+    </main>
+
+</body>
+</html>

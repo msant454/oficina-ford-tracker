@@ -1,0 +1,129 @@
+/* --- Configurações Globais e Reset --- */
+* {
+    box-sizing: border-box; /* Faz o cálculo de tamanho de caixas ser mais intuitivo */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f0f2f5; /* Um cinza bem claro, mais moderno que o azul */
+    color: #333;
+}
+
+/* --- Cabeçalho do Site --- */
+.site-header {
+    display: flex;
+    flex-direction: column; /* A MUDANÇA PRINCIPAL: Organiza em coluna (vertical) */
+    align-items: center;   /* Agora, isso centraliza os itens na HORIZONTAL */
+    justify-content: center;
+    padding: 15px;
+    color: white;
+    gap: 10px; /* Espaço vertical entre o logo e o texto */
+
+    /* 
+       CORREÇÃO FINAL:
+       Usando RGBA para controlar a opacidade APENAS do fundo.
+       O 'A' em RGBA é o canal Alpha (opacidade): 1 = sólido, 0 = invisível.
+    */
+    background-color: rgba(0, 2, 91, 0.85); 
+
+}
+
+
+.site-header img {
+    height: 150px; /* Altura controlada para o logo */
+    width: auto;  /* Largura automática para manter a proporção */
+}
+
+.site-header h1 {
+    font-size: 1.8em;
+    margin: 0; /* Remove margens padrão do h1 */
+}
+
+/* --- Barra de Ações (Botões) --- */
+.actions-bar {
+    display: flex;
+    justify-content: center;
+    padding: 15px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+    gap: 15px;
+}
+
+.action-button {
+    padding: 10px 20px;
+    font-size: 1em;
+    font-weight: bold;
+    color: #00025b;
+    background-color: transparent;
+    border: 2px solid #00025b;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.action-button:hover {
+    background-color: rgba(0, 2, 91, 0.85);
+    color: white;
+}
+
+/* --- Container Principal do Dashboard --- */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); /* Layout responsivo */
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto; /* Centraliza o container na página */
+}
+
+/* --- Estilo dos Cards do Dashboard --- */
+.dashboard-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-card h2 {
+    color:rgba(0, 2, 91, 0.85); /* Azul Ford para títulos dos cards */
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f0f2f5;
+    padding-bottom: 10px;
+}
+
+/* Faz o card de Alertas ocupar a largura toda se for o último ímpar */
+.wide-card {
+    grid-column: 1 / -1;
+}
+
+/* --- Estilos para listas e tabelas dentro dos cards --- */
+.summary-list {
+    list-style: none; /* Remove as bolinhas da lista */
+}
+
+.summary-list li {
+    padding: 8px 0;
+    font-size: 1.1em;
+}
+
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse; /* Une as bordas das células */
+}
+
+.dashboard-table th, .dashboard-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.dashboard-table th {
+    background-color: #f7f7f7;
+    font-weight: bold;
+}
+
+.dashboard-table tbody tr:hover {
+    background-color: #f0f8ff; /* Azul bem clarinho no hover */
+}

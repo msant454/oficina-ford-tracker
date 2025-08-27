@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico de OSs - Oficina Ford</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <header class="site-header">
+        <img src="{{ url_for('static', filename='Ford_logo_flat.svg') }}" alt="Logo da Ford">
+        <h1>Histórico de Ordens de Serviço Finalizadas</h1>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="dashboard-card wide-card">
+            
+            <!-- Barra de Ações da Página de Histórico -->
+            <div class="history-actions">
+                <a href="{{ url_for('pagina_inicial') }}" class="action-button secondary">Voltar ao Dashboard</a>
+                <!-- Formulário de Busca Específico para o Histórico -->
+                <form action="{{ url_for('pagina_historico') }}" method="get" class="search-form">
+                    <input type="text" name="q" placeholder="Buscar por Placa ou OS..." value="{{ search_query or '' }}">
+                    <button type="submit" class="action-button">Buscar</button>
+                </form>
+            </div>
+
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>OS #</th>
+                        <th>Placa</th>
+                        <th>Setor</th>
+                        <th>Status</th>
+                        <th>Data de Conclusão</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for os in lista_finalizadas %}
+                    <tr>
+                        <td>{{ os.id }}</td>
+                        <td>{{ os.placa }}</td>
+                        <td>{{ os.setor }}</td>
+                        <td>{{ os.status }}</td>
+                        <td>{{ os.timestamp }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center;">Nenhum registro encontrado.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>
